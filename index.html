@@ -1,0 +1,29 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Загрузка{% endblock %}
+
+{% block content %}
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+    let tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+    
+    // Автоматический вход без кнопки
+    if (tg.initData) {
+        window.location.href = "/?tgWebAppData=" + encodeURIComponent(tg.initData);
+    } else {
+        // Если нет данных - показываем сообщение
+        document.body.innerHTML = 
+            <div style="display: flex; justify-content: center; align-items: center; height: 100vh; text-align: center; padding: 20px; background-color: #1a1a1a; color: white;">
+                <div>
+                    <h1 style="font-size: 48px; margin-bottom: 20px;"></h1>
+                    <h2 style="margin-bottom: 16px;">HabitMaster Pro</h2>
+                    <p style="color: #b0b0b0;">Открой это приложение через Telegram бота</p>
+                    <p style="color: #b0b0b0; margin-top: 20px; font-size: 14px;">@habitforeverbot</p>
+                </div>
+            </div>
+        ;
+    }
+</script>
+{% endblock %}
