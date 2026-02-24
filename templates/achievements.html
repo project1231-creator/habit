@@ -1,0 +1,24 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Достижения{% endblock %}
+
+{% block content %}
+<div class="header">
+    <button class="back-button" onclick="history.back()"></button>
+    <div class="header-title">Достижения</div>
+    <div>{{ achievements|selectattr('earned')|list|length }}/{{ achievements|length }}</div>
+</div>
+
+<div class="achievement-grid">
+    {% for ach in achievements %}
+    <div class="achievement-card {% if ach.earned %}earned{% endif %}">
+        <div class="achievement-icon">{{ ach.icon }}</div>
+        <div class="achievement-name">{{ ach.name }}</div>
+        <div class="achievement-desc">{{ ach.desc }}</div>
+        <div class="achievement-badge {% if ach.earned %}earned{% else %}not-earned{% endif %}">
+            {% if ach.earned %} Получено{% else %} Не получено{% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

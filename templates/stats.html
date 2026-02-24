@@ -1,0 +1,141 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Статистика{% endblock %}
+
+{% block content %}
+<div class="header">
+    <button class="back-button" onclick="history.back()"></button>
+    <div class="header-title">Статистика</div>
+    <div></div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.total_habits }}</div>
+        <div class="stat-label">Привычек</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.total_completed }}</div>
+        <div class="stat-label">Выполнено</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.achievements }}</div>
+        <div class="stat-label">Достижений</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.completed_goals }}</div>
+        <div class="stat-label">Целей</div>
+    </div>
+</div>
+
+<div class="stats-chart">
+    <h3>По дням (30 дней)</h3>
+    <canvas id="dailyChart" style="height: 200px;"></canvas>
+</div>
+
+<div class="stats-chart">
+    <h3>По категориям</h3>
+    <canvas id="categoryChart" style="height: 200px;"></canvas>
+</div>
+
+<div class="card">
+    <h3>Общая статистика</h3>
+    <div class="stats-row">
+        <span class="stats-label">Всего привычек создано</span>
+        <span class="stats-value">{{ stats.total_habits }}</span>
+    </div>
+    <div class="stats-row">
+        <span class="stats-label">Всего выполнений</span>
+        <span class="stats-value">{{ stats.total_completed }}</span>
+    </div>
+    <div class="stats-row">
+        <span class="stats-label">Активных целей</span>
+        <span class="stats-value">{{ stats.active_goals }}</span>
+    </div>
+    <div class="stats-row">
+        <span class="stats-label">Завершенных целей</span>
+        <span class="stats-value">{{ stats.completed_goals }}</span>
+    </div>
+    <div class="stats-row">
+        <span class="stats-label">Достижений получено</span>
+        <span class="stats-value">{{ stats.achievements }}</span>
+    </div>
+    <div class="stats-row">
+        <span class="stats-label">Приглашено друзей</span>
+        <span class="stats-value">{{ stats.referrals }}</span>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Топ категорий</h3>
+    {% for cat in stats.category_stats[:5] %}
+    <div class="stats-row">
+        <span class="stats-label">{{ cat.category or 'Другое' }}</span>
+        <span class="stats-value">{{ cat.count }}</span>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Данные за 30 дней
+    const dailyData = {{ stats.daily_stats|tojson }};
+    
+    new Chart(document.getElementById('dailyChart'), {
+        type: 'line',
+        data: {
+            labels: dailyData.map(d => d.date.slice(5)),
+            datasets: [{
+                label: 'Выполнено привычек',
+                data: dailyData.map(d => d.habits_completed),
+                borderColor: '#4CAF50',
+                backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+    
+    // Категории
+    const categoryData = {{ stats.category_stats|tojson }};
+    
+    new Chart(document.getElementById('categoryChart'), {
+        type: 'doughnut',
+        data: {
+            labels: categoryData.map(c => c.category || 'Другое'),
+            datasets: [{
+                data: categoryData.map(c => c.count),
+                backgroundColor: [
+                    '#4CAF50',
+                    '#FF9800',
+                    '#9C27B0',
+                    '#2196F3',
+                    '#f44336',
+                    '#FFC107',
+                    '#00BCD4',
+                    '#E91E63'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

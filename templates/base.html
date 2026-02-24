@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#4CAF50">
+    <title>HabitMaster Pro - {% block title %}Главная{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+    
+    {% if session.user_id %}
+    <div class="nav-bar">
+        <a href="{{ url_for('home') }}" class="nav-item {% if request.endpoint == 'home' %}active{% endif %}">
+            <div class="nav-icon"></div>
+            <div>Главная</div>
+        </a>
+        <a href="{{ url_for('library') }}" class="nav-item {% if request.endpoint == 'library' %}active{% endif %}">
+            <div class="nav-icon"></div>
+            <div>Библиотека</div>
+        </a>
+        <a href="{{ url_for('shop') }}" class="nav-item {% if request.endpoint == 'shop' %}active{% endif %}">
+            <div class="nav-icon"></div>
+            <div>Магазин</div>
+        </a>
+        <a href="{{ url_for('stats') }}" class="nav-item {% if request.endpoint == 'stats' %}active{% endif %}">
+            <div class="nav-icon"></div>
+            <div>Статистика</div>
+        </a>
+        <a href="{{ url_for('profile') }}" class="nav-item {% if request.endpoint == 'profile' %}active{% endif %}">
+            <div class="nav-icon"></div>
+            <div>Профиль</div>
+        </a>
+    </div>
+    
+    <button class="share-button" onclick="shareProgress()" title="Поделиться прогрессом">
+        <i class="fas fa-share-alt"></i>
+    </button>
+    {% endif %}
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+        
+        function shareProgress() {
+            fetch('/share')
+                .then(response => response.json())
+                .then(data => {
+                    tg.sendData(data.text);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Не удалось поделиться прогрессом');
+                });
+        }
+        
+        // Закрываем приложение при свайпе назад
+        window.addEventListener('popstate', function() {
+            tg.close();
+        });
+    </script>
+</body>
+</html>

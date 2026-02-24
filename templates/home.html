@@ -1,0 +1,90 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="header">
+    <div class="header-title">HabitMaster Pro</div>
+    <div>{{ user.coins }} </div>
+</div>
+
+<div class="card" style="text-align: center;">
+    <h1 style="font-size: 48px; margin-bottom: 16px;"></h1>
+    <h2 style="margin-bottom: 16px;">Твой путь к лучшей версии себя</h2>
+    <p style="color: #b0b0b0; margin-bottom: 20px;">
+        HabitMaster Pro помогает формировать полезные привычки, 
+        отслеживать прогресс и достигать целей вместе с друзьями.
+    </p>
+</div>
+
+<div class="stats-highlight">
+    <div class="highlight-item">
+        <div class="highlight-value">{{ stats.total_habits }}</div>
+        <div class="highlight-label">Привычек</div>
+    </div>
+    <div class="highlight-item">
+        <div class="highlight-value">{{ stats.total_completed }}</div>
+        <div class="highlight-label">Выполнено</div>
+    </div>
+    <div class="highlight-item">
+        <div class="highlight-value">{{ stats.achievements }}</div>
+        <div class="highlight-label">Достижений</div>
+    </div>
+</div>
+
+<div class="feature-grid">
+    <a href="{{ url_for('library') }}" class="feature-card">
+        <div class="feature-icon"></div>
+        <div class="feature-title">Библиотека</div>
+        <div class="feature-desc">Статьи и знания</div>
+    </a>
+    <a href="{{ url_for('shop') }}" class="feature-card">
+        <div class="feature-icon"></div>
+        <div class="feature-title">Магазин</div>
+        <div class="feature-desc">Улучшения и бустеры</div>
+    </a>
+    <a href="{{ url_for('stats') }}" class="feature-card">
+        <div class="feature-icon"></div>
+        <div class="feature-title">Статистика</div>
+        <div class="feature-desc">Твой прогресс</div>
+    </a>
+    <a href="{{ url_for('achievements') }}" class="feature-card">
+        <div class="feature-icon"></div>
+        <div class="feature-title">Достижения</div>
+        <div class="feature-desc">Награды и трофеи</div>
+    </a>
+</div>
+
+<div class="card">
+    <h3> Твоя текущая серия</h3>
+    <div style="text-align: center; padding: 20px;">
+        <span style="font-size: 64px; font-weight: bold; color: #4CAF50;">{{ user.current_streak }}</span>
+        <span style="font-size: 24px; color: #b0b0b0;"> дней</span>
+    </div>
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: {{ (user.current_streak / 7 * 100) if user.current_streak > 0 else 0 }}%;"></div>
+    </div>
+    <p class="text-secondary text-center mt-2">
+        {% if user.current_streak >= 7 %}
+             Отличный результат! Так держать!
+        {% elif user.current_streak >= 3 %}
+             Хороший прогресс! Продолжай!
+        {% else %}
+             Начни с малого, каждый день важен!
+        {% endif %}
+    </p>
+</div>
+
+<div class="card">
+    <h3> Следующий уровень</h3>
+    {% set next_level_xp = 100 * (user.level ** 1.2) %}
+    {% set progress = (user.xp / next_level_xp * 100) %}
+    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+        <span>Уровень {{ user.level }}</span>
+        <span>{{ user.xp }}/{{ next_level_xp|int }} XP</span>
+    </div>
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: {{ progress }}%;"></div>
+    </div>
+</div>
+{% endblock %}

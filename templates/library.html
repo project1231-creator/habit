@@ -1,0 +1,68 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Библиотека{% endblock %}
+
+{% block content %}
+<div class="header">
+    <button class="back-button" onclick="history.back()"></button>
+    <div class="header-title">Библиотека знаний</div>
+    <div>{{ read_count }}/{{ total_articles }}</div>
+</div>
+
+<div class="card" style="margin-bottom: 20px;">
+    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+        <span>Прогресс чтения</span>
+        <span>{{ progress|round }}%</span>
+    </div>
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: {{ progress }}%;"></div>
+    </div>
+</div>
+
+{% for category in categories %}
+<div class="category-section">
+    <h3 class="category-title">
+        <span>{{ category.icon }}</span>
+        <span>{{ category.name }}</span>
+    </h3>
+    
+    {% for article in category.articles %}
+    <div class="article-card" id="article-{{ loop.index }}-{{ category.key }}">
+        <div class="article-header">
+            <span class="article-title">{{ article.title }}</span>
+            <span class="article-read-time">{{ article.read_time }}</span>
+        </div>
+        <div class="article-content">
+            {{ article.content }}
+        </div>
+        <div class="article-footer">
+            <button class="{% if article.read %}active{% endif %}" 
+                    onclick="markAsRead('{{ article.title }}')">
+                <i class="{% if article.read %}fas{% else %}far{% endif %} fa-check-circle"></i>
+                Прочитано
+            </button>
+            <button class="{% if article.favorite %}active{% endif %}"
+                    onclick="toggleFavorite('{{ article.title }}')">
+                <i class="{% if article.favorite %}fas{% else %}far{% endif %} fa-star"></i>
+                В избранное
+            </button>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endfor %}
+
+<script>
+function markAsRead(articleId) {
+    // Здесь будет API для отметки прочитанного
+    console.log('Mark as read:', articleId);
+    alert('Функция отметки прочитанного будет доступна в следующем обновлении');
+}
+
+function toggleFavorite(articleId) {
+    // Здесь будет API для добавления в избранное
+    console.log('Toggle favorite:', articleId);
+    alert('Функция избранного будет доступна в следующем обновлении');
+}
+</script>
+{% endblock %}

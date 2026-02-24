@@ -1,0 +1,85 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+<div class="header">
+    <button class="back-button" onclick="history.back()"></button>
+    <div class="header-title">Мой профиль</div>
+    <div></div>
+</div>
+
+<div class="profile-header">
+    <div class="profile-avatar">
+        {% if photo_url %}
+        <img src="{{ photo_url }}" alt="Avatar">
+        {% else %}
+        {{ user.first_name[:1] }}
+        {% endif %}
+    </div>
+    <div class="profile-info">
+        <div class="profile-name">{{ user.first_name }}</div>
+        {% if username %}
+        <div class="profile-username">@{{ username }}</div>
+        {% endif %}
+        <div class="profile-stats">
+            <div class="profile-stat">
+                <div class="profile-stat-value">{{ user.level }}</div>
+                <div class="profile-stat-label">Уровень</div>
+            </div>
+            <div class="profile-stat">
+                <div class="profile-stat-value">{{ user.xp }}</div>
+                <div class="profile-stat-label">XP</div>
+            </div>
+            <div class="profile-stat">
+                <div class="profile-stat-value">{{ user.coins }}</div>
+                <div class="profile-stat-label">Монеты</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Статистика</h3>
+    <div class="stats-row">
+        <span class="stats-label"> Текущая серия</span>
+        <span class="stats-value">{{ user.current_streak }} дней</span>
+    </div>
+    <div class="stats-row">
+        <span class="stats-label"> Лучшая серия</span>
+        <span class="stats-value">{{ user.longest_streak }} дней</span>
+    </div>
+    <div class="stats-row">
+        <span class="stats-label"> В боте с</span>
+        <span class="stats-value">{{ format_date(user.joined_date) }}</span>
+    </div>
+    <div class="stats-row">
+        <span class="stats-label"> Достижений</span>
+        <span class="stats-value">{{ stats.achievements }}</span>
+    </div>
+    <div class="stats-row">
+        <span class="stats-label"> Рефералов</span>
+        <span class="stats-value">{{ stats.referrals }}</span>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Реферальная ссылка</h3>
+    <p class="text-secondary mb-2">Приглашай друзей и получай бонусы!</p>
+    <div style="display: flex; gap: 8px;">
+        <input type="text" class="form-control" id="refLink" 
+               value="https://t.me/habitforeverbot?start=ref_{{ user.referral_code }}" 
+               readonly style="flex: 1; padding: 8px; background-color: #2a2a2a; border: 1px solid #404040; border-radius: 8px; color: white;">
+        <button class="btn btn-small" onclick="copyRefLink()" style="width: auto;">Копировать</button>
+    </div>
+</div>
+
+<script>
+function copyRefLink() {
+    const link = document.getElementById('refLink');
+    link.select();
+    document.execCommand('copy');
+    alert('Ссылка скопирована!');
+}
+</script>
+{% endblock %}

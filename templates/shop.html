@@ -1,0 +1,61 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Магазин{% endblock %}
+
+{% block content %}
+<div class="header">
+    <button class="back-button" onclick="history.back()"></button>
+    <div class="header-title">Магазин</div>
+    <div>{{ user_coins }} </div>
+</div>
+
+{% if recommended %}
+<div class="card">
+    <h3> Рекомендуем</h3>
+    {% for item in recommended %}
+    <div class="shop-item">
+        <div class="shop-item-icon">{{ item.icon }}</div>
+        <div class="shop-item-info">
+            <div class="shop-item-name">{{ item.name }}</div>
+            <div class="shop-item-desc">{{ item.desc }}</div>
+            <div class="shop-item-price">{{ item.price }} </div>
+        </div>
+        <button class="btn btn-small" onclick="buyItem({{ item.id }})">Купить</button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="card">
+    <h3>Все товары</h3>
+    {% for item in items %}
+    <div class="shop-item {% if item.purchased %}purchased{% endif %}">
+        <div class="shop-item-icon">{{ item.icon }}</div>
+        <div class="shop-item-info">
+            <div class="shop-item-name">
+                {{ item.name }}
+                {% if item.type == 'booster' %}
+                <span class="shop-item-badge">{{ item.duration or (item.uses + ' шт.') }}</span>
+                {% endif %}
+            </div>
+            <div class="shop-item-desc">{{ item.desc }}</div>
+            <div class="shop-item-price">{{ item.price }} </div>
+        </div>
+        {% if item.purchased %}
+        <div style="color: #4CAF50;"> Куплено</div>
+        {% elif item.can_afford %}
+        <button class="btn btn-small" onclick="buyItem({{ item.id }})">Купить</button>
+        {% else %}
+        <div style="color: #f44336;"> Не хватает</div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+function buyItem(itemId) {
+    alert('Покупка товара #' + itemId + '\nДля покупки используйте бота @habitforeverbot');
+    window.location.href = 'https://t.me/habitforeverbot';
+}
+</script>
+{% endblock %}
